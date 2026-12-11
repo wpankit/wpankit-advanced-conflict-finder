@@ -204,9 +204,23 @@ final class Session_Core {
 	public static function sign( $id ) {
 		$secret = (string) get_option( self::OPTION_SECRET, '' );
 		if ( '' === $secret ) {
-			return 'x';
+			// Fail closed: a random value never matches a cookie.
+			return bin2hex( random_bytes( 32 ) );
 		}
 		return hash_hmac( 'sha256', $id, $secret );
+	}
+
+	/**
+	 * Creates this site's signing secret and rescue key when missing. On multisite each
+	 * site has its own, and network activation runs the activation hook on one site only.
+	 */
+	public static function ensure_keys() {
+		if ( ! get_option( self::OPTION_SECRET ) ) {
+			update_option( self::OPTION_SECRET, bin2hex( random_bytes( 32 ) ), false );
+		}
+		if ( ! get_option( self::OPTION_RESCUE ) ) {
+			update_option( self::OPTION_RESCUE, bin2hex( random_bytes( 20 ) ), false );
+		}
 	}
 
 	/**

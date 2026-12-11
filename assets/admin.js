@@ -604,10 +604,14 @@
 				el( 'button', {
 					type: 'button',
 					class: 'button button-secondary wpcf-danger',
-					text: __( 'Deactivate for everyone', 'wpankit-conflict-finder' ),
+					text: c.network ? __( 'Deactivate on every site', 'wpankit-conflict-finder' ) : __( 'Deactivate for everyone', 'wpankit-conflict-finder' ),
 					onClick: function ( event ) {
-						/* translators: %s: plugin name. */
-						if ( ! window.confirm( sprintf( __( 'Deactivate %s for the whole site? Visitors will see the site without it. You can activate it again from the Plugins screen.', 'wpankit-conflict-finder' ), c.name ) ) ) {
+						var question = c.network
+							/* translators: %s: plugin name. */
+							? sprintf( __( '%s is network active. Deactivate it on every site in the network? You can network-activate it again from Network Admin → Plugins.', 'wpankit-conflict-finder' ), c.name )
+							/* translators: %s: plugin name. */
+							: sprintf( __( 'Deactivate %s for the whole site? Visitors will see the site without it. You can activate it again from the Plugins screen.', 'wpankit-conflict-finder' ), c.name );
+						if ( ! window.confirm( question ) ) {
 							return;
 						}
 						event.target.disabled = true;

@@ -17,24 +17,65 @@ final class Loader_Installer {
 	const FILE = 'wpankit-conflict-finder-loader.php';
 
 	/**
-	 * Activation: secrets + loader.
+	 * Activation: secrets + loader. Other sites of a network get their keys on first use.
 	 */
 	public static function activate() {
-		if ( ! get_option( Session_Core::OPTION_SECRET ) ) {
-			update_option( Session_Core::OPTION_SECRET, bin2hex( random_bytes( 32 ) ), false );
-		}
-		if ( ! get_option( Session_Core::OPTION_RESCUE ) ) {
-			update_option( Session_Core::OPTION_RESCUE, bin2hex( random_bytes( 20 ) ), false );
-		}
+		Session_Core::ensure_keys();
 		self::install();
 	}
 
 	/**
-	 * Deactivation: end every session and remove the loader.
+	 * Deactivation: end the sessions, and remove the loader unless another site of the
+	 * network still uses the plugin.
+	 *
+	 * @param bool $network_wide Whether the plugin is being network-deactivated.
 	 */
-	public static function deactivate() {
+	public static function deactivate( $network_wide = false ) {
+		if ( is_multisite() && $network_wide ) {
+			foreach ( get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			) as $site_id ) {
+				switch_to_blog( $site_id );
+				self::delete_sessions();
+				restore_current_blog();
+			}
+			self::remove();
+			return;
+		}
 		self::delete_sessions();
-		self::remove();
+		if ( ! self::active_elsewhere() ) {
+			self::remove();
+		}
+	}
+
+	/**
+	 * Whether the plugin stays active somewhere else on the network.
+	 *
+	 * @return bool
+	 */
+	private static function active_elsewhere() {
+		if ( ! is_multisite() ) {
+			return false;
+		}
+		$network = (array) get_site_option( 'active_sitewide_plugins', array() );
+		if ( isset( $network[ Session_Core::BASENAME ] ) ) {
+			return true;
+		}
+		$current = get_current_blog_id();
+		foreach ( get_sites(
+			array(
+				'fields' => 'ids',
+				'number' => 0,
+			)
+		) as $site_id ) {
+			if ( (int) $site_id !== $current && in_array( Session_Core::BASENAME, (array) get_blog_option( $site_id, 'active_plugins', array() ), true ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
