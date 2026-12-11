@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in the plugin doesn't work as it should, or a result is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. For questions about using the plugin, please use the [support forum](https://wordpress.org/support/plugin/wpankit-conflict-finder/). Security issues go through the [security policy](https://github.com/wpankit/wpankit-conflict-finder/security/policy), not here.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: For example, the search stops, names the wrong plugin, or misses a conflict.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The copied report
+      description: On the result screen, click "Copy report for a support forum" and paste it here.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to Tools → Conflict Finder.
+        2. Choose "Page shows an error" and the page ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: WordPress and PHP versions, and the caching or security plugins in use
+      placeholder: e.g. WordPress 7.2, PHP 8.3, WP Rocket
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or logs
+      description: PHP errors from debug.log or browser console errors, if any.
+      render: shell
