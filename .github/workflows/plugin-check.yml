@@ -26,10 +26,10 @@ jobs:
       # Check the plugin exactly as it ships: .gitattributes keeps development files out.
       - name: Build the plugin as it ships
         run: |
-          mkdir -p build/wpankit-conflict-finder
-          git archive HEAD | tar -x -C build/wpankit-conflict-finder
+          mkdir -p build/wpankit-advanced-conflict-finder
+          git archive HEAD | tar -x -C build/wpankit-advanced-conflict-finder
 
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: ./build/wpankit-conflict-finder
+          build-dir: ./build/wpankit-advanced-conflict-finder

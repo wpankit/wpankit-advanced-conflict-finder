@@ -27,7 +27,7 @@ final class Session_Core {
 	const OPTION_RESCUE = 'wpcf_rescue';
 	const OPTION_PREFIX = 'wpcf_session_';
 	const FATAL_PREFIX  = 'wpcf_fatal_';
-	const BASENAME      = 'wpankit-conflict-finder/wpankit-conflict-finder.php';
+	const BASENAME      = 'wpankit-advanced-conflict-finder/wpankit-advanced-conflict-finder.php';
 	const LIFETIME      = 3600;
 
 	/**
@@ -92,7 +92,7 @@ final class Session_Core {
 		if ( false !== strpos( $uri, '/wpcf/v1/' ) || '/wpcf/v1' === substr( $uri, -8 ) ) {
 			return true;
 		}
-		return false !== strpos( $uri, '/wp-admin/' ) && isset( $_GET['page'] ) && 'wpankit-conflict-finder' === $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
+		return false !== strpos( $uri, '/wp-admin/' ) && isset( $_GET['page'] ) && 'wpankit-advanced-conflict-finder' === $_GET['page']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing check.
 	}
 
 	/**
@@ -538,7 +538,7 @@ final class Session_Core {
 			)
 		);
 		self::set_cookie( $id, time() + self::LIFETIME );
-		self::redirect( admin_url( 'tools.php?page=wpankit-conflict-finder' ) );
+		self::redirect( admin_url( 'tools.php?page=wpankit-advanced-conflict-finder' ) );
 	}
 
 	/**

@@ -36,7 +36,7 @@ if ( is_multisite() ) {
 global $wpdb;
 $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", '%' . $wpdb->esc_like( 'wpcf_last_report' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Removing our own data on uninstall.
 
-$wpcf_loader = trailingslashit( WPMU_PLUGIN_DIR ) . 'wpankit-conflict-finder-loader.php';
+$wpcf_loader = trailingslashit( WPMU_PLUGIN_DIR ) . 'wpankit-advanced-conflict-finder-loader.php';
 if ( file_exists( $wpcf_loader ) ) {
 	wp_delete_file( $wpcf_loader );
 }

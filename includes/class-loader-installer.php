@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Loader_Installer {
 
-	const FILE = 'wpankit-conflict-finder-loader.php';
+	const FILE = 'wpankit-advanced-conflict-finder-loader.php';
 
 	/**
 	 * Activation: secrets + loader. Other sites of a network get their keys on first use.

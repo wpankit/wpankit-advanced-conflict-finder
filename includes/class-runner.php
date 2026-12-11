@@ -38,10 +38,10 @@ final class Runner {
 
 		$token = Session_Core::login_token();
 		if ( '' === $token ) {
-			return new \WP_Error( 'wpcf_no_login', __( 'Your login could not be read. Log out, log in again and retry.', 'wpankit-conflict-finder' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'wpcf_no_login', __( 'Your login could not be read. Log out, log in again and retry.', 'wpankit-advanced-conflict-finder' ), array( 'status' => 400 ) );
 		}
 		if ( ! Loader_Installer::install() ) {
-			return new \WP_Error( 'wpcf_no_loader', __( 'The must-use loader is missing and could not be added. See the instructions on this page.', 'wpankit-conflict-finder' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'wpcf_no_loader', __( 'The must-use loader is missing and could not be added. See the instructions on this page.', 'wpankit-advanced-conflict-finder' ), array( 'status' => 500 ) );
 		}
 
 		$check = self::sanitize_check( isset( $args['check'] ) ? (array) $args['check'] : array() );
@@ -87,7 +87,7 @@ final class Runner {
 	public static function step( array $result ) {
 		$session = Session_Core::current();
 		if ( ! $session || 'find' !== $session['mode'] || empty( $session['current']['key'] ) ) {
-			return new \WP_Error( 'wpcf_no_session', __( 'No search is running. It may have timed out after 60 minutes.', 'wpankit-conflict-finder' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'wpcf_no_session', __( 'No search is running. It may have timed out after 60 minutes.', 'wpankit-advanced-conflict-finder' ), array( 'status' => 409 ) );
 		}
 
 		$key                         = $session['current']['key'];
@@ -298,15 +298,15 @@ final class Runner {
 	private static function sanitize_check( array $check ) {
 		$type = isset( $check['type'] ) ? sanitize_key( $check['type'] ) : '';
 		if ( ! in_array( $type, self::CHECKS, true ) ) {
-			return new \WP_Error( 'wpcf_bad_check', __( 'Choose what is broken.', 'wpankit-conflict-finder' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'wpcf_bad_check', __( 'Choose what is broken.', 'wpankit-advanced-conflict-finder' ), array( 'status' => 400 ) );
 		}
 		$url = isset( $check['url'] ) ? esc_url_raw( trim( (string) $check['url'] ) ) : '';
 		if ( ! self::same_origin( $url ) ) {
-			return new \WP_Error( 'wpcf_bad_url', __( 'Enter a page on this site, starting with the same address as your dashboard.', 'wpankit-conflict-finder' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'wpcf_bad_url', __( 'Enter a page on this site, starting with the same address as your dashboard.', 'wpankit-advanced-conflict-finder' ), array( 'status' => 400 ) );
 		}
 		$text = isset( $check['text'] ) ? sanitize_text_field( (string) $check['text'] ) : '';
 		if ( in_array( $type, array( 'text_missing', 'text_present' ), true ) && '' === $text ) {
-			return new \WP_Error( 'wpcf_no_text', __( 'Enter the text to look for.', 'wpankit-conflict-finder' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'wpcf_no_text', __( 'Enter the text to look for.', 'wpankit-advanced-conflict-finder' ), array( 'status' => 400 ) );
 		}
 		return array(
 			'type' => $type,
@@ -475,6 +475,6 @@ final class Runner {
 	 * @return string
 	 */
 	public static function exit_url() {
-		return add_query_arg( 'wpcf-exit', '1', admin_url( 'tools.php?page=wpankit-conflict-finder' ) );
+		return add_query_arg( 'wpcf-exit', '1', admin_url( 'tools.php?page=wpankit-advanced-conflict-finder' ) );
 	}
 }

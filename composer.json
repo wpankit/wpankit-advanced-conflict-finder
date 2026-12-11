@@ -1,20 +1,20 @@
 {
-	"name": "wpankit/wpankit-conflict-finder",
+	"name": "wpankit/wpankit-advanced-conflict-finder",
 	"description": "Find which plugin broke your WordPress site, automatically, without changing the site for visitors.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
-	"homepage": "https://wordpress.org/plugins/wpankit-conflict-finder/",
+	"homepage": "https://wordpress.org/plugins/wpankit-advanced-conflict-finder/",
 	"authors": [
 		{
-			"name": "ApplyFilters",
-			"homepage": "https://applyfilters.com/"
+			"name": "Ankit Panchal",
+			"homepage": "https://wpankit.com/"
 		}
 	],
 	"support": {
-		"issues": "https://github.com/wpankit/wpankit-conflict-finder/issues",
-		"forum": "https://wordpress.org/support/plugin/wpankit-conflict-finder/",
-		"source": "https://github.com/wpankit/wpankit-conflict-finder",
-		"security": "https://github.com/wpankit/wpankit-conflict-finder/security/policy"
+		"issues": "https://github.com/wpankit/wpankit-advanced-conflict-finder/issues",
+		"forum": "https://wordpress.org/support/plugin/wpankit-advanced-conflict-finder/",
+		"source": "https://github.com/wpankit/wpankit-advanced-conflict-finder",
+		"security": "https://github.com/wpankit/wpankit-advanced-conflict-finder/security/policy"
 	},
 	"require": {
 		"php": ">=7.4"

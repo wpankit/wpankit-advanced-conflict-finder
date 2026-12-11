@@ -2,13 +2,13 @@
 
 ## Supported versions
 
-Security fixes are released for the latest version of the plugin on [WordPress.org](https://wordpress.org/plugins/wpankit-conflict-finder/). Please keep it up to date.
+Security fixes are released for the latest version of the plugin on [WordPress.org](https://wordpress.org/plugins/wpankit-advanced-conflict-finder/). Please keep it up to date.
 
 ## Reporting a vulnerability
 
 Please **don't** report security issues in public issues, pull requests or the support forum.
 
-Report them privately on GitHub: open the repository's **Security** tab and choose **Report a vulnerability**, or go straight to [the private report form](https://github.com/wpankit/wpankit-conflict-finder/security/advisories/new).
+Report them privately on GitHub: open the repository's **Security** tab and choose **Report a vulnerability**, or go straight to [the private report form](https://github.com/wpankit/wpankit-advanced-conflict-finder/security/advisories/new).
 
 Please include:
 
