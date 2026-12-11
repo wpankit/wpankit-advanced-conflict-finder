@@ -1,0 +1,153 @@
+.wpcf-wrap {
+	max-width: 880px;
+}
+
+.wpcf-intro {
+	font-size: 14px;
+	max-width: 720px;
+}
+
+.wpcf-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	margin: 16px 0;
+	padding: 8px 24px 16px;
+}
+
+.wpcf-card h2:focus {
+	outline: none;
+}
+
+.wpcf-choice {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	margin: 8px 0;
+}
+
+.wpcf-choice input {
+	margin-top: 3px;
+}
+
+.wpcf-choice label strong,
+.wpcf-choice label .description {
+	display: block;
+}
+
+.wpcf-pins ul {
+	columns: 2;
+	margin: 8px 0 0;
+}
+
+.wpcf-pins summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.wpcf-estimate {
+	color: #50575e;
+}
+
+.wpcf-rescue {
+	background: #f6f7f7;
+}
+
+.wpcf-alert {
+	border-left: 4px solid #dba617;
+}
+
+.wpcf-progress {
+	background: #f0f0f1;
+	border-radius: 4px;
+	height: 8px;
+	overflow: hidden;
+}
+
+.wpcf-progress span {
+	background: #2271b1;
+	display: block;
+	height: 100%;
+	transition: width 0.3s;
+}
+
+.wpcf-log {
+	margin: 12px 0;
+	max-width: 480px;
+}
+
+.wpcf-bad {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.wpcf-good {
+	color: #007017;
+	font-weight: 600;
+}
+
+.wpcf-frame {
+	border: 0;
+	height: 800px;
+	left: -10000px;
+	position: absolute;
+	top: 0;
+	visibility: hidden;
+	width: 1280px;
+}
+
+.wpcf-preview {
+	border: 1px solid #c3c4c7;
+	height: 560px;
+	width: 100%;
+}
+
+.wpcf-question {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.wpcf-report h2 {
+	font-size: 22px;
+}
+
+.wpcf-report--plugin,
+.wpcf-report--combination {
+	border-left: 4px solid #b32d2e;
+}
+
+.wpcf-report--theme {
+	border-left: 4px solid #dba617;
+}
+
+.wpcf-lead {
+	font-size: 15px;
+}
+
+.wpcf-culprit {
+	border-top: 1px solid #f0f0f1;
+	padding-top: 4px;
+}
+
+.wpcf-culprit h3 {
+	margin-bottom: 0;
+}
+
+.wpcf-evidence code {
+	word-break: break-word;
+}
+
+.button.wpcf-danger {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+@media (max-width: 600px) {
+	.wpcf-pins ul {
+		columns: 1;
+	}
+
+	.wpcf-card {
+		padding: 4px 12px 12px;
+	}
+}
