@@ -1,16 +1,15 @@
 <?php
 /**
- * Plugin Name:       Conflict Finder
- * Plugin URI:        https://applyfilters.com/plugins/conflict-finder/
+ * Plugin Name:       WPAnkit Advanced Conflict Finder
  * Description:       Find which plugin broke your site, automatically. Plugins are switched off only for you while it tests, so visitors see the normal site.
  * Version:           1.0.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
- * Author:            ApplyFilters
- * Author URI:        https://applyfilters.com/
+ * Author:            Ankit Panchal
+ * Author URI:        https://wpankit.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wpankit-conflict-finder
+ * Text Domain:       wpankit-advanced-conflict-finder
  *
  * @package WPAnkit\ConflictFinder
  */

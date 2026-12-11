@@ -1,4 +1,4 @@
-=== Conflict Finder ===
+=== WPAnkit Advanced Conflict Finder ===
 Contributors: ankitmaru
 Tags: conflict, troubleshooting, debug, plugin conflict, white screen
 Requires at least: 6.5
@@ -14,11 +14,9 @@ Find which plugin broke your site in about a minute. Plugins are switched off fo
 
 Something broke after an update. A page shows "There has been a critical error", a button stopped working, or "Add to cart" vanished. The usual advice: deactivate every plugin, then turn them back on one by one. On a live site that means visitors see a broken shop while you test, and with 30 plugins it takes an hour.
 
-Conflict Finder does the testing for you. Tell it what is broken and which page shows it. It switches plugins off in halves, for your login only, runs the check after each round, and names the plugin (or the pair of plugins) that causes the problem. With 30 plugins that takes about 8 rounds.
+Advanced Conflict Finder does the testing for you. Tell it what is broken and which page shows it. It switches plugins off in halves, for your login only, runs the check after each round, and names the plugin (or the pair of plugins) that causes the problem. With 30 plugins that takes about 8 rounds.
 
 Visitors, customers and other admins see the normal site the whole time. Your plugin settings are never touched.
-
-This plugin is made by ApplyFilters.
 
 = What it can check =
 
@@ -86,7 +84,7 @@ Yes. On multisite it needs a network admin, and network-activated plugins are te
 
 = Does it send any data anywhere? =
 
-No. The checks run in your browser against your own site. Nothing is sent to ApplyFilters or anyone else.
+No. The checks run in your browser against your own site. Nothing is sent to the plugin author or anyone else.
 
 == Screenshots ==
 

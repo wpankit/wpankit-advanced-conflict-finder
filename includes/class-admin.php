@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Admin {
 
-	const PAGE = 'wpankit-conflict-finder';
+	const PAGE = 'wpankit-advanced-conflict-finder';
 
 	/**
 	 * Hooks.
@@ -45,8 +45,8 @@ final class Admin {
 	 */
 	public static function menu() {
 		add_management_page(
-			__( 'Conflict Finder', 'wpankit-conflict-finder' ),
-			__( 'Conflict Finder', 'wpankit-conflict-finder' ),
+			__( 'Conflict Finder', 'wpankit-advanced-conflict-finder' ),
+			__( 'Conflict Finder', 'wpankit-advanced-conflict-finder' ),
 			self::capability(),
 			self::PAGE,
 			array( __CLASS__, 'render' )
@@ -60,7 +60,7 @@ final class Admin {
 	 * @return array
 	 */
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'tools.php?page=' . self::PAGE ) ) . '">' . esc_html__( 'Find a conflict', 'wpankit-conflict-finder' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'tools.php?page=' . self::PAGE ) ) . '">' . esc_html__( 'Find a conflict', 'wpankit-advanced-conflict-finder' ) . '</a>' );
 		return $links;
 	}
 
@@ -71,20 +71,20 @@ final class Admin {
 		if ( ! current_user_can( self::capability() ) ) {
 			return;
 		}
-		echo '<div class="wrap wpcf-wrap"><h1>' . esc_html__( 'Conflict Finder', 'wpankit-conflict-finder' ) . '</h1>';
+		echo '<div class="wrap wpcf-wrap"><h1>' . esc_html__( 'Conflict Finder', 'wpankit-advanced-conflict-finder' ) . '</h1>';
 		if ( ! Loader_Installer::is_installed() ) {
 			self::manual_loader_help();
 		}
-		echo '<div id="wpcf-app" aria-live="polite"><p>' . esc_html__( 'Loading…', 'wpankit-conflict-finder' ) . '</p></div>';
-		echo '<noscript><p>' . esc_html__( 'Conflict Finder needs JavaScript to run its checks.', 'wpankit-conflict-finder' ) . '</p></noscript></div>';
+		echo '<div id="wpcf-app" aria-live="polite"><p>' . esc_html__( 'Loading…', 'wpankit-advanced-conflict-finder' ) . '</p></div>';
+		echo '<noscript><p>' . esc_html__( 'Conflict Finder needs JavaScript to run its checks.', 'wpankit-advanced-conflict-finder' ) . '</p></noscript></div>';
 	}
 
 	/**
 	 * Explains how to add the loader by hand when mu-plugins is not writable.
 	 */
 	private static function manual_loader_help() {
-		echo '<div class="notice notice-error inline"><p><strong>' . esc_html__( 'Conflict Finder could not add its loader.', 'wpankit-conflict-finder' ) . '</strong> '
-			. esc_html__( 'Your must-use plugins folder is not writable. Copy this file, then reload this page:', 'wpankit-conflict-finder' ) . '</p><p><code>'
+		echo '<div class="notice notice-error inline"><p><strong>' . esc_html__( 'Conflict Finder could not add its loader.', 'wpankit-advanced-conflict-finder' ) . '</strong> '
+			. esc_html__( 'Your must-use plugins folder is not writable. Copy this file, then reload this page:', 'wpankit-advanced-conflict-finder' ) . '</p><p><code>'
 			. esc_html( str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( Loader_Installer::source() ) ) ) . '</code> → <code>'
 			. esc_html( str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( Loader_Installer::target() ) ) ) . '</code></p></div>';
 	}
@@ -100,7 +100,7 @@ final class Admin {
 		}
 		wp_enqueue_style( 'wpcf-admin', WPCF_URL . 'assets/admin.css', array(), WPCF_VERSION );
 		wp_enqueue_script( 'wpcf-admin', WPCF_URL . 'assets/admin.js', array( 'wp-i18n', 'wp-api-fetch' ), WPCF_VERSION, true );
-		wp_set_script_translations( 'wpcf-admin', 'wpankit-conflict-finder' );
+		wp_set_script_translations( 'wpcf-admin', 'wpankit-advanced-conflict-finder' );
 
 		$names   = Runner::plugin_names();
 		$plugins = array();
@@ -140,9 +140,9 @@ final class Admin {
 			return;
 		}
 		$title = 'rescue' === $session['mode']
-			? __( 'Conflict Finder: plugins off for you only', 'wpankit-conflict-finder' )
+			? __( 'Conflict Finder: plugins off for you only', 'wpankit-advanced-conflict-finder' )
 			/* translators: %d: round number. */
-			: sprintf( __( 'Conflict Finder: round %d, only you see this', 'wpankit-conflict-finder' ), (int) $session['round'] );
+			: sprintf( __( 'Conflict Finder: round %d, only you see this', 'wpankit-advanced-conflict-finder' ), (int) $session['round'] );
 		$bar->add_node(
 			array(
 				'id'    => 'wpcf-status',
@@ -155,7 +155,7 @@ final class Admin {
 			array(
 				'parent' => 'wpcf-status',
 				'id'     => 'wpcf-exit',
-				'title'  => esc_html__( 'Exit and turn everything back on', 'wpankit-conflict-finder' ),
+				'title'  => esc_html__( 'Exit and turn everything back on', 'wpankit-advanced-conflict-finder' ),
 				'href'   => Runner::exit_url(),
 			)
 		);
@@ -207,7 +207,7 @@ final class Admin {
 			return;
 		}
 		echo '<div class="notice notice-warning"><p>'
-			. esc_html__( 'Conflict Finder is running: some plugins are switched off for you only. Plugin activation changes are paused until you exit.', 'wpankit-conflict-finder' )
-			. ' <a href="' . esc_url( Runner::exit_url() ) . '">' . esc_html__( 'Exit now', 'wpankit-conflict-finder' ) . '</a></p></div>';
+			. esc_html__( 'Conflict Finder is running: some plugins are switched off for you only. Plugin activation changes are paused until you exit.', 'wpankit-advanced-conflict-finder' )
+			. ' <a href="' . esc_url( Runner::exit_url() ) . '">' . esc_html__( 'Exit now', 'wpankit-advanced-conflict-finder' ) . '</a></p></div>';
 	}
 }

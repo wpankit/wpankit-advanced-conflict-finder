@@ -1,8 +1,8 @@
-# Conflict Finder
+# WPAnkit Advanced Conflict Finder
 
-[![Coding Standards](https://github.com/wpankit/wpankit-conflict-finder/actions/workflows/coding-standards.yml/badge.svg)](https://github.com/wpankit/wpankit-conflict-finder/actions/workflows/coding-standards.yml)
-[![Tests](https://github.com/wpankit/wpankit-conflict-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/wpankit/wpankit-conflict-finder/actions/workflows/tests.yml)
-[![Plugin Check](https://github.com/wpankit/wpankit-conflict-finder/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/wpankit/wpankit-conflict-finder/actions/workflows/plugin-check.yml)
+[![Coding Standards](https://github.com/wpankit/wpankit-advanced-conflict-finder/actions/workflows/coding-standards.yml/badge.svg)](https://github.com/wpankit/wpankit-advanced-conflict-finder/actions/workflows/coding-standards.yml)
+[![Tests](https://github.com/wpankit/wpankit-advanced-conflict-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/wpankit/wpankit-advanced-conflict-finder/actions/workflows/tests.yml)
+[![Plugin Check](https://github.com/wpankit/wpankit-advanced-conflict-finder/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/wpankit/wpankit-advanced-conflict-finder/actions/workflows/plugin-check.yml)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 
 Find which plugin broke your WordPress site in about a minute. Conflict Finder switches plugins off in halves for the admin running the search only, runs a check after each round, and names the plugin, or the plugins that clash together. Visitors see the normal site the whole time.
@@ -33,8 +33,8 @@ Every feature is free.
 
 ```bash
 cd wp-content/plugins
-git clone https://github.com/wpankit/wpankit-conflict-finder.git
-cd wpankit-conflict-finder
+git clone https://github.com/wpankit/wpankit-advanced-conflict-finder.git
+cd wpankit-advanced-conflict-finder
 composer install
 ```
 
@@ -48,4 +48,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## License
 
-[GPL-2.0-or-later](LICENSE). Made by [ApplyFilters](https://applyfilters.com/).
+[GPL-2.0-or-later](LICENSE). Made by [Ankit Panchal](https://wpankit.com/).
