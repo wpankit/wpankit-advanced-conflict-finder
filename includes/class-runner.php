@@ -30,6 +30,7 @@ final class Runner {
 	 * @return array|\WP_Error Public state.
 	 */
 	public static function start( array $args ) {
+		Session_Core::ensure_keys();
 		$current = Session_Core::current();
 		if ( $current ) {
 			Session_Core::end( $current['id'] );
@@ -73,7 +74,7 @@ final class Runner {
 		);
 
 		Session_Core::set_cookie( $session['id'], $session['expires'] );
-		delete_user_meta( get_current_user_id(), self::REPORT_META );
+		delete_user_option( get_current_user_id(), self::REPORT_META );
 		return self::advance( $session );
 	}
 
@@ -130,7 +131,8 @@ final class Runner {
 				'culprits' => array(),
 			);
 			$report  = self::report( $session, $outcome );
-			update_user_meta( get_current_user_id(), self::REPORT_META, $report );
+			// A user option is kept per site on multisite: each site has its own report.
+			update_user_option( get_current_user_id(), self::REPORT_META, $report );
 
 			// Keep a "report" session: the site is normal again, but the runner's own
 			// requests still skip other plugins, so "deactivate" works even if the
@@ -162,7 +164,7 @@ final class Runner {
 	 */
 	public static function state( array $session ) {
 		if ( 'report' === $session['mode'] ) {
-			$report = get_user_meta( (int) $session['user_id'], self::REPORT_META, true );
+			$report = get_user_option( self::REPORT_META, (int) $session['user_id'] );
 			return array(
 				'status' => 'done',
 				'report' => is_array( $report ) ? $report : null,
@@ -228,6 +230,7 @@ final class Runner {
 	private static function report( array $session, array $outcome ) {
 		$all      = get_plugins();
 		$hosted   = self::wporg_hosted();
+		$network  = is_multisite() ? (array) Session_Core::keep_stored_network_plugins() : array();
 		$culprits = array();
 		foreach ( $outcome['culprits'] as $basename ) {
 			$data       = isset( $all[ $basename ] ) ? $all[ $basename ] : array();
@@ -235,6 +238,8 @@ final class Runner {
 			$on_wporg   = '.' !== $slug && in_array( $basename, $hosted, true );
 			$culprits[] = array(
 				'basename'  => $basename,
+				// Read the stored list: this runs in a control request, where it is filtered.
+				'network'   => is_multisite() && isset( $network[ $basename ] ),
 				'name'      => isset( $data['Name'] ) ? $data['Name'] : $basename,
 				'version'   => isset( $data['Version'] ) ? $data['Version'] : '',
 				'author'    => isset( $data['Author'] ) ? wp_strip_all_tags( $data['Author'] ) : '',

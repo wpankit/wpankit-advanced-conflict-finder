@@ -138,7 +138,7 @@ final class Rest {
 		if ( $session ) {
 			return rest_ensure_response( Runner::state( $session ) );
 		}
-		$report = get_user_meta( get_current_user_id(), Runner::REPORT_META, true );
+		$report = get_user_option( Runner::REPORT_META );
 		return rest_ensure_response(
 			is_array( $report ) && $report ? array(
 				'status' => 'done',
@@ -202,7 +202,7 @@ final class Rest {
 		if ( $session && 'report' === $session['mode'] ) {
 			Session_Core::end( $session['id'] );
 		}
-		delete_user_meta( get_current_user_id(), Runner::REPORT_META );
+		delete_user_option( get_current_user_id(), Runner::REPORT_META );
 		return rest_ensure_response( array( 'status' => 'idle' ) );
 	}
 

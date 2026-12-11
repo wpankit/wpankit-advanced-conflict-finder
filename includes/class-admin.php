@@ -188,7 +188,11 @@ final class Admin {
 	 * Re-adds the loader after an update or if someone deleted it.
 	 */
 	public static function heal_loader() {
-		if ( current_user_can( self::capability() ) && ! Loader_Installer::is_installed() ) {
+		if ( ! current_user_can( self::capability() ) ) {
+			return;
+		}
+		Session_Core::ensure_keys();
+		if ( ! Loader_Installer::is_installed() ) {
 			Loader_Installer::install();
 		}
 	}
